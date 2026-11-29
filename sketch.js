@@ -147,6 +147,19 @@ function keyPressed() {
 
 // 手机触摸屏幕触发
 function touchStarted() {
+  function touchStarted() {
+  userStartAudio(); // 🔈 唤醒手机音频引擎
+  
+  let totalWidth = 5 * btnSize + 4 * btnSpacing;
+  // ... 下面的代码保持你原来的不变 ...
+}
+
+function mousePressed() {
+  userStartAudio(); // 🔈 电脑端也加上，防止浏览器拦截
+  
+  let totalWidth = 5 * btnSize + 4 * btnSpacing;
+  // ... 下面的代码保持你原来的不变 ...
+}
   let totalWidth = 5 * btnSize + 4 * btnSpacing;
   let startX = width / 2 - totalWidth / 2;
   
