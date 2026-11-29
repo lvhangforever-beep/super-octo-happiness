@@ -12,11 +12,11 @@ let currentAmplitude = 0;
 // p5.js 专用：用于预加载音频
 function preload() {
   soundFormats('wav', 'mp3');
-  songs[0] = loadSound('classical.wav');
-  songs[1] = loadSound('drumming.wav');
-  songs[2] = loadSound('jazz.wav');
-  songs[3] = loadSound('metal.wav');
-  songs[4] = loadSound('dubstep.wav');
+  songs[0] = loadSound('classical.mp3');
+  songs[1] = loadSound('drumming.mp3');
+  songs[2] = loadSound('jazz.mp3');
+  songs[3] = loadSound('metal.mp3');
+  songs[4] = loadSound('dubstep.mp3');
 }
 
 function setup() {
