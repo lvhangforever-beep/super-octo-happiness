@@ -10,20 +10,17 @@ let amp;
 let currentAmplitude = 0;
 
 // p5.js 专用：用于预加载音频
-function preload() {
-  soundFormats('wav', 'mp3');
-  songs[0] = loadSound('classical.mp3');
-  songs[1] = loadSound('drumming.mp3');
-  songs[2] = loadSound('jazz.mp3');
-  songs[3] = loadSound('metal.mp3');
-  songs[4] = loadSound('dubstep.mp3');
-}
 
 function setup() {
   // 创建全屏画布
   createCanvas(windowWidth, windowHeight);
   colorMode(HSB, 360, 100, 100, 100);
-  
+  soundFormats('mp3', 'wav');
+  songs[0] = loadSound('classical.mp3');
+  songs[1] = loadSound('drumming.mp3');
+  songs[2] = loadSound('jazz.mp3');
+  songs[3] = loadSound('metal.mp3');
+  songs[4] = loadSound('dubstep.mp3');
   // 初始化音频分析器
   amp = new p5.Amplitude();
   
