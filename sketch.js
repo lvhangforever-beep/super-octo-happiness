@@ -14,13 +14,51 @@ let btnSize = 60;
 let btnSpacing = 20;
 let btnY;
 
-function preload() {
-  soundFormats('mp3', 'wav');
-  songs[0] = loadSound('classical.mp3');
-  songs[1] = loadSound('drumming.mp3');
-  songs[2] = loadSound('jazz.mp3');
-  songs[3] = loadSound('metal.mp3');
-  songs[4] = loadSound('dubstep.mp3');
+// 核心逻辑：按需加载（只有点了才会去下载这首歌）
+function triggerSong(index) {
+  // 唤醒手机音频
+  userStartAudio(); 
+  let ctx = getAudioContext();
+  if (ctx.state === 'suspended') ctx.resume();
+  
+  // 如果点的是同一首正在播放的歌，就不打断它
+  if (currentSongIndex === index && isPlaying) return; 
+  
+  // 停止之前的音乐
+  if (currentSongIndex !== -1 && songs[currentSongIndex] && songs[currentSongIndex].isPlaying()) {
+    songs[currentSongIndex].stop();
+  }
+  
+  // 重置画面状态
+  growthProgress = 0.0;
+  isPlaying = false;
+  currentSongIndex = index;
+  
+  // 设定风格名字和对应的文件名
+  let names = ['MINIMAL_CLASSICAL', 'AFRICAN_DRUMMING', 'IMPROV_JAZZ', 'THRASH_METAL', 'DUBSTEP'];
+  let files = ['classical.mp3', 'drumming.mp3', 'jazz.mp3', 'metal.mp3', 'dubstep.mp3'];
+  currentStyle = names[index];
+
+  // 🚨 重点：如果这首歌还没下载过，现在才开始下载
+  if (!songs[index]) {
+    songs[index] = loadSound(files[index], 
+      () => { // 下载成功后的回调
+        songs[index].play();
+        amp.setInput(songs[index]);
+        isPlaying = true;
+        currentTree = new Tree(currentStyle);
+      },
+      (err) => { // 下载失败的回调
+        alert(files[index] + " 加载失败，请检查网络！");
+      }
+    );
+  } else {
+    // 如果之前已经下载过了，直接播放
+    songs[index].play();
+    amp.setInput(songs[index]);
+    isPlaying = true;
+    currentTree = new Tree(currentStyle);
+  }
 }
 
 function setup() {
