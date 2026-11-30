@@ -111,7 +111,7 @@ function triggerSong(index) {
   currentSongIndex = index;
   
   let names = ['MINIMAL_CLASSICAL', 'AFRICAN_DRUMMING', 'IMPROV_JAZZ', 'THRASH_METAL', 'DUBSTEP'];
-  let files = ['classical.mp3', 'drumming.mp3', 'jazz.mp3', 'metal.mp3', 'dubstep.mp3'];
+  let files = ['classical.m4a', 'drumming.m4a', 'jazz.m4a', 'metal.m4a', 'dubstep.m4a'];
   currentStyle = names[index];
 
   if (!songs[index]) {
