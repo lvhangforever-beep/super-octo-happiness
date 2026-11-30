@@ -4,11 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Fractal Tree</title>
-    <style> body { padding: 0; margin: 0; } </style>
+    <style> 
+      body { padding: 0; margin: 0; overflow: hidden; } 
+      /* 隐藏计数器文字，我们只在 p5 画布上显示数字 */
+      #busuanzi_container_site_pv { display: none; }
+    </style>
+    
+    <!-- 引入 p5 库 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+    
+    <!-- 新增：引入不蒜子统计脚本 -->
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   </head>
   <body>
+    <!-- 新增：隐藏的访问量数字，p5.js 会从这里偷数据 -->
+    <span id="busuanzi_container_site_pv">
+      本站总访问量 <span id="busuanzi_value_site_pv"></span> 次
+    </span>
+
     <script src="sketch.js"></script>
   </body>
 </html>
