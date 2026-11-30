@@ -91,6 +91,37 @@ function drawUI() {
     textAlign(CENTER, CENTER);
     textSize(24);
     text(isLoaded ? (i + 1) : "...", x + btnSize/2, btnY + btnSize/2);
+    function drawUI() {
+  fill(255, 80);
+  textAlign(LEFT, TOP);
+  textSize(24); 
+  text("风格: " + currentStyle, 30, 30);
+  
+  // ================= 新增：读取并显示访问量 =================
+  let pvElement = document.getElementById("busuanzi_value_site_pv");
+  let visitCount = "加载中...";
+  
+  // 如果获取到了数字，就更新
+  if (pvElement && pvElement.innerHTML !== "") {
+    visitCount = pvElement.innerHTML;
+  }
+  
+  // 在右上角画一个优雅的访问量显示
+  textAlign(RIGHT, TOP);
+  textSize(18);
+  fill(255, 60); // 半透明白色
+  text("访问量: " + visitCount, width - 30, 30);
+  // =========================================================
+
+  fill(255, 30);
+  rect(30, 70, 200, 10);
+  fill(255, 150);
+  rect(30, 70, 200 * growthProgress, 10);
+  
+  // ... 后面原有的画按钮代码保持不变 ...
+  let totalWidth = 5 * btnSize + 4 * btnSpacing;
+  // ...
+}
   }
 }
 
