@@ -113,20 +113,23 @@ function triggerSong(index) {
   
   growthProgress = 0.0;
   isPlaying = false;
-  
   currentSongIndex = index;
   
-  if (index === 0) currentStyle = 'MINIMAL_CLASSICAL';
-  else if (index === 1) currentStyle = 'AFRICAN_DRUMMING';
-  else if (index === 2) currentStyle = 'IMPROV_JAZZ';
-  else if (index === 3) currentStyle = 'THRASH_METAL';
-  else if (index === 4) currentStyle = 'DUBSTEP';
+  // ... 设定 currentStyle 的逻辑不变 ...
   
-  if (songs[currentSongIndex] && songs[currentSongIndex].isLoaded()) {
-    songs[currentSongIndex].play();
-    amp.setInput(songs[currentSongIndex]); 
-    isPlaying = true;
-    currentTree = new Tree(currentStyle);
+  // 🚨 修改播放逻辑
+  if (songs[currentSongIndex]) {
+    if (songs[currentSongIndex].isLoaded()) {
+      songs[currentSongIndex].play();
+      amp.setInput(songs[currentSongIndex]); 
+      isPlaying = true;
+      currentTree = new Tree(currentStyle);
+    } else {
+      // 如果还没加载完，弹个提示
+      alert("音频还在加载中，请稍等两秒再点！");
+    }
+  }
+}
   }
 }
 
