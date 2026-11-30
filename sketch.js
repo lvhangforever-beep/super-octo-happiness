@@ -29,8 +29,8 @@ function setup() {
   
   amp = new p5.Amplitude();
   
-  // 根据屏幕高度计算按钮的Y坐标（放在屏幕靠下方）
-  btnY = height - 120; 
+  // 根据屏幕高度计算按钮的Y坐标
+  btnY = height - 150; 
 }
 
 function draw() {
@@ -46,7 +46,7 @@ function draw() {
       let beatImpact = pow(amplifiedVol, 2.0) * 0.008; 
       let growthSpeed = baseSpeed + beatImpact; 
       
-      if (mouseIsPressed) growthSpeed *= 0.1; 
+      // 删除了之前按住鼠标减速的代码，防止手机误触卡死
       growthProgress += growthSpeed;
       if (growthProgress > 1.0) growthProgress = 1.0;
     }
@@ -70,9 +70,7 @@ function draw() {
   drawUI();
 }
 
-// ================= 全新 UI 和 按钮 =================
 function drawUI() {
-  // 顶部文字
   fill(255, 80);
   textAlign(LEFT, TOP);
   textSize(24); 
@@ -87,21 +85,29 @@ function drawUI() {
   let totalWidth = 5 * btnSize + 4 * btnSpacing;
   let startX = width / 2 - totalWidth / 2;
   
-  let colors = [[200, 80, 90], [25, 90, 90], [0, 80, 90], [80, 100, 100], [320, 90, 90]]; // 五种风格的代表色
+  let colors = [[200, 80, 100], [25, 90, 100], [0, 80, 100], [80, 100, 100], [320, 90, 100]]; 
   
   for (let i = 0; i < 5; i++) {
     let x = startX + i * (btnSize + btnSpacing);
     
-    // 画按钮圆圈
-    fill(colors[i][0], colors[i][1], colors[i][2], 80);
-    noStroke();
+    // 判断是否加载完成
+    let isLoaded = songs[i] && songs[i].isLoaded();
+    
+    if (isLoaded) {
+      fill(colors[i][0], colors[i][1], colors[i][2], 100);
+    } else {
+      fill(0, 0, 50, 50); // 没加载完变成灰色半透明
+    }
+    
+    stroke(255, 200); 
+    strokeWeight(2);
     ellipse(x + btnSize/2, btnY + btnSize/2, btnSize, btnSize);
     
-    // 画按钮上的数字
+    noStroke();
     fill(255);
     textAlign(CENTER, CENTER);
     textSize(24);
-    text(i + 1, x + btnSize/2, btnY + btnSize/2);
+    text(isLoaded ? (i + 1) : "...", x + btnSize/2, btnY + btnSize/2);
   }
 }
 
@@ -115,9 +121,12 @@ function triggerSong(index) {
   isPlaying = false;
   currentSongIndex = index;
   
-  // ... 设定 currentStyle 的逻辑不变 ...
+  if (index === 0) currentStyle = 'MINIMAL_CLASSICAL';
+  else if (index === 1) currentStyle = 'AFRICAN_DRUMMING';
+  else if (index === 2) currentStyle = 'IMPROV_JAZZ';
+  else if (index === 3) currentStyle = 'THRASH_METAL';
+  else if (index === 4) currentStyle = 'DUBSTEP';
   
-  // 🚨 修改播放逻辑
   if (songs[currentSongIndex]) {
     if (songs[currentSongIndex].isLoaded()) {
       songs[currentSongIndex].play();
@@ -125,11 +134,8 @@ function triggerSong(index) {
       isPlaying = true;
       currentTree = new Tree(currentStyle);
     } else {
-      // 如果还没加载完，弹个提示
       alert("音频还在加载中，请稍等两秒再点！");
     }
-  }
-}
   }
 }
 
@@ -148,27 +154,21 @@ function keyPressed() {
   else if (key === '5') triggerSong(4);
 }
 
-// 手机触摸屏幕触发
+// ================= 手机触摸屏幕触发 =================
 function touchStarted() {
-  function touchStarted() {
-  userStartAudio(); // 🔈 唤醒手机音频引擎
+  userStartAudio(); // 🔈 强行唤醒 iPhone 音频引擎
   
-  let totalWidth = 5 * btnSize + 4 * btnSpacing;
-  // ... 下面的代码保持你原来的不变 ...
-}
-
-function mousePressed() {
-  userStartAudio(); // 🔈 电脑端也加上，防止浏览器拦截
+  // 强行解锁底层 AudioContext (针对 iPhone)
+  let ctx = getAudioContext();
+  if (ctx.state === 'suspended') {
+    ctx.resume();
+  }
   
-  let totalWidth = 5 * btnSize + 4 * btnSpacing;
-  // ... 下面的代码保持你原来的不变 ...
-}
   let totalWidth = 5 * btnSize + 4 * btnSpacing;
   let startX = width / 2 - totalWidth / 2;
   
   for (let i = 0; i < 5; i++) {
     let x = startX + i * (btnSize + btnSpacing);
-    // 判断手指触摸点是否在按钮的圆圈范围内
     if (dist(mouseX, mouseY, x + btnSize/2, btnY + btnSize/2) < btnSize/2) {
       triggerSong(i);
       return false; // 阻止手机网页的默认滚动行为
@@ -176,8 +176,15 @@ function mousePressed() {
   }
 }
 
-// 电脑鼠标点击触发（为了方便在电脑上测试）
+// ================= 电脑鼠标点击触发 =================
 function mousePressed() {
+  userStartAudio(); 
+  
+  let ctx = getAudioContext();
+  if (ctx.state === 'suspended') {
+    ctx.resume();
+  }
+
   let totalWidth = 5 * btnSize + 4 * btnSpacing;
   let startX = width / 2 - totalWidth / 2;
   
@@ -191,7 +198,7 @@ function mousePressed() {
 
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
-  btnY = height - 120; // 屏幕尺寸变化时重新计算按钮位置
+  btnY = height - 150; 
 }
 
 // ================= 核心树类 (保持不变) =================
